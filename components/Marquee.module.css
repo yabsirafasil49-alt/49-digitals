@@ -1,0 +1,49 @@
+.marquee {
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 24px 0;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 34s linear infinite;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 42px;
+  padding-right: 42px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  color: rgba(244, 244, 244, 0.55);
+  white-space: nowrap;
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--champagne);
+  transform: rotate(45deg);
+  opacity: 0.6;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}
+
+
+.marquee:hover .track { animation-play-state: paused; }

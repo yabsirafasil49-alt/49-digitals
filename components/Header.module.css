@@ -1,0 +1,250 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  transition: background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.scrolled {
+  background: rgba(8, 8, 8, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--line-soft);
+}
+
+.inner {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mark {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--champagne-light);
+  letter-spacing: -0.05em;
+}
+
+.wordmark {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.navLink {
+  position: relative;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: rgba(244, 244, 244, 0.7);
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--champagne);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease);
+}
+
+.navLink:hover {
+  color: var(--ivory);
+}
+
+.navLink:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.headerCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--champagne-light);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.headerCta:hover {
+  border-color: var(--champagne);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.menuButton {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--ivory);
+  padding: 8px;
+  cursor: pointer;
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 82px 0 0;
+  background: var(--ink);
+  padding: 36px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), visibility 0.45s;
+}
+
+.mobileOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobileMenu nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.mobileOpen .mobileLink {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobileLink span {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--champagne);
+}
+
+.mobileMeta {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.mobileMeta a {
+  color: var(--champagne-light);
+}
+
+@media (max-width: 960px) {
+  .desktopNav,
+  .headerCta {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .inner {
+    height: 72px;
+  }
+
+  .mobileMenu {
+    inset: 72px 0 0;
+  }
+}
+
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline-end: 18px;
+  border-inline-end: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.lang a {
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.lang a:hover,
+.lang .active {
+  color: var(--champagne-light);
+}
+
+.mobileBottom {
+  display: grid;
+  gap: 26px;
+}
+
+.mobileLangs {
+  display: flex;
+  gap: 18px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 22px;
+}
+
+.mobileLangs a {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.mobileLangs .active {
+  color: var(--champagne-light);
+}
+
+@media (max-width: 1120px) {
+  .lang { display: none; }
+}
+
+@media (max-width: 960px) {
+  .right { display: none; }
+}
