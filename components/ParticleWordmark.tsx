@@ -24,10 +24,13 @@ export default function ParticleWordmark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
-    if (!ctx) return;
+    const canvasNode = canvasRef.current;
+    if (!canvasNode) return;
+    const context = canvasNode.getContext("2d", { alpha: true, desynchronized: true });
+    if (!context) return;
+    // Explicitly typed so the narrowing carries into the hoisted helper functions below.
+    const canvas: HTMLCanvasElement = canvasNode;
+    const ctx: CanvasRenderingContext2D = context;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motionQuery.matches;
