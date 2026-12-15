@@ -15,7 +15,133 @@ export const localeLabels: Record<Locale, string> = {
   ja: "日本語",
 };
 
-const en = {
+type Project = {
+  index: string;
+  name: string;
+  type: string;
+  year: string;
+  summary: string;
+  tags: string[];
+};
+
+type Service = {
+  number: string;
+  title: string;
+  description: string;
+  items: string[];
+};
+
+type ProcessStep = {
+  number: string;
+  title: string;
+  text: string;
+};
+
+type Stat = {
+  value: string;
+  label: string;
+};
+
+export type Dictionary = {
+  meta: {
+    title: string;
+    description: string;
+  };
+  nav: {
+    work: string;
+    services: string;
+    process: string;
+    studio: string;
+    contact: string;
+    cta: string;
+    menu: string;
+  };
+  hero: {
+    availability: string;
+    locale: string;
+    titleTop: string;
+    titleEm: string;
+    titleBottom: string;
+    intro: string;
+    primary: string;
+    secondary: string;
+    scroll: string;
+  };
+  marquee: string[];
+  stats: Stat[];
+  work: {
+    eyebrow: string;
+    title: string;
+    titleEm: string;
+    note: string;
+    concept: string;
+    cta: string;
+    ctaButton: string;
+    projects: Project[];
+  };
+  services: {
+    eyebrow: string;
+    titleTop: string;
+    titleBottom: string;
+    lede: string;
+    items: Service[];
+  };
+  process: {
+    eyebrow: string;
+    titleTop: string;
+    titleEm: string;
+    lede: string;
+    steps: ProcessStep[];
+    note: string;
+  };
+  about: {
+    eyebrow: string;
+    titleTop: string;
+    titleEm: string;
+    body: string[];
+    role: string;
+    portraitLabel: string;
+    location: string;
+  };
+  contact: {
+    eyebrow: string;
+    titleTop: string;
+    titleEm: string;
+    intro: string;
+    whatsapp: string;
+    telegram: string;
+    availability: string;
+    name: string;
+    namePlaceholder: string;
+    email: string;
+    emailPlaceholder: string;
+    company: string;
+    companyPlaceholder: string;
+    budget: string;
+    budgetPlaceholder: string;
+    budgetOptions: string[];
+    project: string;
+    projectPlaceholder: string;
+    projectOptions: string[];
+    message: string;
+    messagePlaceholder: string;
+    submit: string;
+    sending: string;
+    smallPrint: string;
+    error: string;
+    emailDirect: string;
+    success: string;
+  };
+  footer: {
+    statement: string;
+    cta: string;
+    rights: string;
+    credit: string;
+  };
+  langNote: string;
+};
+
+const en: Dictionary = {
   meta: {
     title: "49 Digital — Websites that move businesses forward",
     description:
@@ -189,9 +315,7 @@ const en = {
     credit: "Designed & built with care.",
   },
   langNote: "Language",
-} as const;
-
-export type Dictionary = typeof en;
+};
 
 const ar: Dictionary = {
   meta: {

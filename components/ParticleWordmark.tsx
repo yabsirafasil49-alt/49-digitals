@@ -24,10 +24,15 @@ export default function ParticleWordmark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
-    if (!ctx) return;
+    const canvasEl = canvasRef.current;
+    if (!canvasEl) return;
+    const context = canvasEl.getContext("2d", { alpha: true, desynchronized: true });
+    if (!context) return;
+    // Re-bind with explicit non-null types so the nested helpers (draw, resize,
+    // pointer handlers) keep the narrowed types; TypeScript does not carry
+    // control-flow narrowing into hoisted function declarations.
+    const canvas: HTMLCanvasElement = canvasEl;
+    const ctx: CanvasRenderingContext2D = context;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motionQuery.matches;
