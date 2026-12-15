@@ -17,10 +17,10 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
     if (!node) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
-    }
+    // Without motion (or IntersectionObserver), "motion-ready" is never added to <html>,
+    // and the `html:not(.motion-ready) .reveal` rule in globals.css keeps content fully
+    // visible — so no state update is needed here.
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
 
     document.documentElement.classList.add("motion-ready");
 
