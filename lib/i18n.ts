@@ -191,7 +191,21 @@ const en = {
   langNote: "Language",
 } as const;
 
-export type Dictionary = typeof en;
+// Widen the literal English strings so other locales can supply their own text
+// while still being checked for the same shape.
+type Widen<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T extends readonly unknown[]
+        ? { readonly [K in keyof T]: Widen<T[K]> }
+        : T extends object
+          ? { readonly [K in keyof T]: Widen<T[K]> }
+          : T;
+
+export type Dictionary = Widen<typeof en>;
 
 const ar: Dictionary = {
   meta: {

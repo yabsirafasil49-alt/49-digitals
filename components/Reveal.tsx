@@ -17,10 +17,9 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
     if (!node) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
-    }
+    // Without the "motion-ready" class on <html>, the CSS keeps .reveal content
+    // fully visible, so there is nothing to animate in these cases.
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
 
     document.documentElement.classList.add("motion-ready");
 
