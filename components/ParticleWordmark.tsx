@@ -24,13 +24,10 @@ export default function ParticleWordmark() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvasNode = canvasRef.current;
-    if (!canvasNode) return;
-    const context = canvasNode.getContext("2d", { alpha: true, desynchronized: true });
-    if (!context) return;
-    // Explicitly typed so the narrowing carries into the hoisted helper functions below.
-    const canvas: HTMLCanvasElement = canvasNode;
-    const ctx: CanvasRenderingContext2D = context;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
+    if (!ctx) return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motionQuery.matches;
@@ -41,6 +38,7 @@ export default function ParticleWordmark() {
     let inView = false;
     let running = false;
     let pointer: { x: number; y: number } | null = null;
+    let touchReleaseTimer: ReturnType<typeof window.setTimeout> | undefined;
 
     function buildTargets(w: number, h: number) {
       const offscreen = document.createElement("canvas");
@@ -202,13 +200,42 @@ export default function ParticleWordmark() {
       if (reduced) draw(0); else start();
     }
 
-    function onPointerMove(event: PointerEvent) {
-      if (event.pointerType === "touch") return;
+    function updatePointer(event: PointerEvent) {
       const rect = canvas.getBoundingClientRect();
       pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
     }
 
-    function onPointerLeave() { pointer = null; }
+    function onPointerDown(event: PointerEvent) {
+      if (event.pointerType !== "touch") return;
+      if (touchReleaseTimer !== undefined) window.clearTimeout(touchReleaseTimer);
+      updatePointer(event);
+    }
+
+    function onPointerMove(event: PointerEvent) {
+      if (event.pointerType === "touch") {
+        if (touchReleaseTimer !== undefined) window.clearTimeout(touchReleaseTimer);
+        updatePointer(event);
+        return;
+      }
+      updatePointer(event);
+    }
+
+    function onPointerUp(event: PointerEvent) {
+      if (event.pointerType !== "touch") return;
+      updatePointer(event);
+      if (touchReleaseTimer !== undefined) window.clearTimeout(touchReleaseTimer);
+      // Keep the touch point briefly after a tap so the particles visibly react.
+      touchReleaseTimer = window.setTimeout(() => {
+        pointer = null;
+        touchReleaseTimer = undefined;
+      }, 650);
+    }
+
+    function onPointerLeave(event: PointerEvent) {
+      // Touch devices often fire pointerleave immediately after a tap. Let the
+      // short release timer above control when the touch effect fades away.
+      if (event.pointerType !== "touch") pointer = null;
+    }
     function onVisibilityChange() { if (document.hidden) stop(); else start(); }
     function onMotionChange(event: MediaQueryListEvent) {
       reduced = event.matches;
@@ -224,7 +251,10 @@ export default function ParticleWordmark() {
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
+    canvas.addEventListener("pointerdown", onPointerDown, { passive: true });
     canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+    canvas.addEventListener("pointerup", onPointerUp, { passive: true });
+    canvas.addEventListener("pointercancel", onPointerUp, { passive: true });
     canvas.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibilityChange);
     motionQuery.addEventListener("change", onMotionChange);
@@ -232,9 +262,13 @@ export default function ParticleWordmark() {
 
     return () => {
       stop();
+      if (touchReleaseTimer !== undefined) window.clearTimeout(touchReleaseTimer);
       observer.disconnect();
       resizeObserver.disconnect();
+      canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("pointercancel", onPointerUp);
       canvas.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionQuery.removeEventListener("change", onMotionChange);
