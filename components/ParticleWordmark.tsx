@@ -29,6 +29,9 @@ export default function ParticleWordmark() {
     const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
     if (!ctx) return;
 
+    const canvasEl: HTMLCanvasElement = canvas;
+    const context: CanvasRenderingContext2D = ctx;
+
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = motionQuery.matches;
     let drops: Drop[] = [];
@@ -38,7 +41,7 @@ export default function ParticleWordmark() {
     let inView = false;
     let running = false;
     let pointer: { x: number; y: number } | null = null;
-    let touchReleaseTimer: ReturnType<typeof window.setTimeout> | undefined;
+    let touchReleaseTimer: number | undefined;
 
     function buildTargets(w: number, h: number) {
       const offscreen = document.createElement("canvas");
@@ -74,7 +77,7 @@ export default function ParticleWordmark() {
 
     function draw(time: number) {
       if (!width || !height) return;
-      ctx.clearRect(0, 0, width, height);
+      context.clearRect(0, 0, width, height);
       const cellSize = LINK_DISTANCE;
       const cells = new Map<string, number[]>();
 
@@ -114,13 +117,13 @@ export default function ParticleWordmark() {
         const b = Math.round(base[2] + (hot[2] - base[2]) * mix);
         const alpha = 0.62 + d.energy * 0.35;
 
-        ctx.beginPath();
-        ctx.arc(d.x, d.y + wobble, d.r + d.energy * 1.25, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
-        ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.65)`;
-        ctx.shadowBlur = 7 + d.energy * 10;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        context.beginPath();
+        context.arc(d.x, d.y + wobble, d.r + d.energy * 1.25, 0, Math.PI * 2);
+        context.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        context.shadowColor = `rgba(${r}, ${g}, ${b}, 0.65)`;
+        context.shadowBlur = 7 + d.energy * 10;
+        context.fill();
+        context.shadowBlur = 0;
 
         const gx = Math.floor(d.x / cellSize);
         const gy = Math.floor(d.y / cellSize);
@@ -130,7 +133,7 @@ export default function ParticleWordmark() {
       }
 
       // Spatial buckets keep the fine particle connections light on mobile devices.
-      ctx.lineWidth = 0.55;
+      context.lineWidth = 0.55;
       for (let i = 0; i < drops.length; i++) {
         const a = drops[i];
         const gx = Math.floor(a.x / cellSize);
@@ -147,11 +150,11 @@ export default function ParticleWordmark() {
               const distanceSq = dx * dx + dy * dy;
               if (distanceSq < LINK_DISTANCE * LINK_DISTANCE) {
                 const alpha = (1 - Math.sqrt(distanceSq) / LINK_DISTANCE) * 0.16;
-                ctx.beginPath();
-                ctx.moveTo(a.x, a.y);
-                ctx.lineTo(b.x, b.y);
-                ctx.strokeStyle = `rgba(235, 235, 235, ${alpha})`;
-                ctx.stroke();
+                context.beginPath();
+                context.moveTo(a.x, a.y);
+                context.lineTo(b.x, b.y);
+                context.strokeStyle = `rgba(235, 235, 235, ${alpha})`;
+                context.stroke();
               }
             }
           }
@@ -173,14 +176,14 @@ export default function ParticleWordmark() {
     }
 
     function resize() {
-      const rect = canvas.getBoundingClientRect();
+      const rect = canvasEl.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
       if (!width || !height) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvasEl.width = Math.round(width * dpr);
+      canvasEl.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const targets = buildTargets(width, height);
       drops = targets.map((target, i) => {
@@ -201,7 +204,7 @@ export default function ParticleWordmark() {
     }
 
     function updatePointer(event: PointerEvent) {
-      const rect = canvas.getBoundingClientRect();
+      const rect = canvasEl.getBoundingClientRect();
       pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
     }
 
@@ -247,15 +250,15 @@ export default function ParticleWordmark() {
       inView = entry.isIntersecting;
       if (inView) start(); else stop();
     }, { threshold: 0.05 });
-    observer.observe(canvas);
+    observer.observe(canvasEl);
 
     const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(canvas);
-    canvas.addEventListener("pointerdown", onPointerDown, { passive: true });
-    canvas.addEventListener("pointermove", onPointerMove, { passive: true });
-    canvas.addEventListener("pointerup", onPointerUp, { passive: true });
-    canvas.addEventListener("pointercancel", onPointerUp, { passive: true });
-    canvas.addEventListener("pointerleave", onPointerLeave);
+    resizeObserver.observe(canvasEl);
+    canvasEl.addEventListener("pointerdown", onPointerDown, { passive: true });
+    canvasEl.addEventListener("pointermove", onPointerMove, { passive: true });
+    canvasEl.addEventListener("pointerup", onPointerUp, { passive: true });
+    canvasEl.addEventListener("pointercancel", onPointerUp, { passive: true });
+    canvasEl.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", onVisibilityChange);
     motionQuery.addEventListener("change", onMotionChange);
     resize();
@@ -265,11 +268,11 @@ export default function ParticleWordmark() {
       if (touchReleaseTimer !== undefined) window.clearTimeout(touchReleaseTimer);
       observer.disconnect();
       resizeObserver.disconnect();
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
-      canvas.removeEventListener("pointerleave", onPointerLeave);
+      canvasEl.removeEventListener("pointerdown", onPointerDown);
+      canvasEl.removeEventListener("pointermove", onPointerMove);
+      canvasEl.removeEventListener("pointerup", onPointerUp);
+      canvasEl.removeEventListener("pointercancel", onPointerUp);
+      canvasEl.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       motionQuery.removeEventListener("change", onMotionChange);
     };
