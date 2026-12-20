@@ -10,7 +10,7 @@ import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { site, siteUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -22,7 +22,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const dict = getDictionary(locale);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://49-digitals.vercel.app";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -63,7 +62,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <About dict={dict} />
         <Contact dict={dict} />
       </main>
-     <Footer dict="{dict}" locale="{locale}"/>
+      <Footer dict={dict} locale={locale} />
     </>
   );
 }
