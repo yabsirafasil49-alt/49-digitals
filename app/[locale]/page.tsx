@@ -63,7 +63,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <About dict={dict} />
         <Contact dict={dict} />
       </main>
-      <Footer dict={dict} locale={locale} />
+     <Footer dict="{dict}" locale="{locale}"/>
     </>
   );
 }
