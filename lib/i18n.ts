@@ -1,8 +1,9 @@
-export const locales = ["en", "ar", "zh", "ja"] as const;
+export const locales = ["en", "de", "ar", "zh", "ja"] as const;
 export type Locale = (typeof locales)[number];
 
 export const localeNames: Record<Locale, string> = {
   en: "EN",
+  de: "DE",
   ar: "AR",
   zh: "中文",
   ja: "日本語",
@@ -10,16 +11,23 @@ export const localeNames: Record<Locale, string> = {
 
 export const localeLabels: Record<Locale, string> = {
   en: "English",
+  de: "Deutsch",
   ar: "العربية",
   zh: "简体中文",
   ja: "日本語",
 };
 
+/** BCP-47 tag used for <html lang> and hreflang. */
+export const htmlLang: Record<Locale, string> = { en: "en", de: "de", ar: "ar", zh: "zh-Hans", ja: "ja" };
+
+/** Open Graph locale codes. */
+export const ogLocale: Record<Locale, string> = { en: "en_US", de: "de_DE", ar: "ar_AR", zh: "zh_CN", ja: "ja_JP" };
+
 const en = {
   meta: {
-    title: "49 Digital — Websites that move businesses forward",
+    title: "Website Developer & Web Design Studio | 49 Digital",
     description:
-      "49 Digital is an independent web studio designing fast, elegant websites for ambitious schools, clinics, hotels, and professional firms worldwide.",
+      "49 Digital is an independent website developer and web design studio building fast, elegant websites for ambitious schools, clinics, hotels, and professional firms worldwide.",
   },
   nav: {
     work: "Work",
@@ -209,7 +217,7 @@ export type Dictionary = Widen<typeof en>;
 
 const ar: Dictionary = {
   meta: {
-    title: "49 ديجيتال — مواقع تدفع الأعمال إلى الأمام",
+    title: "مطور مواقع واستوديو تصميم ويب | 49 ديجيتال",
     description: "49 ديجيتال استوديو ويب مستقل يصمم مواقع سريعة وأنيقة للمدارس والعيادات والفنادق والشركات المهنية حول العالم.",
   },
   nav: { work: "أعمالنا", services: "الخدمات", process: "طريقة العمل", studio: "الاستوديو", contact: "تواصل", cta: "ابدأ مشروعاً", menu: "القائمة" },
@@ -322,7 +330,7 @@ const ar: Dictionary = {
 
 const zh: Dictionary = {
   meta: {
-    title: "49 Digital — 推动企业前行的数字体验",
+    title: "网站开发与网页设计工作室 | 49 Digital",
     description: "49 Digital 是一家独立网页工作室，为全球有抱负的学校、诊所、酒店和专业机构设计快速、优雅的网站。",
   },
   nav: { work: "作品", services: "服务", process: "流程", studio: "工作室", contact: "联系", cta: "开始项目", menu: "菜单" },
@@ -435,7 +443,7 @@ const zh: Dictionary = {
 
 const ja: Dictionary = {
   meta: {
-    title: "49 Digital — ビジネスを前へ進めるデジタル体験",
+    title: "ウェブサイト制作・Web制作スタジオ | 49 Digital",
     description: "49 Digital は、世界中の意欲的な学校、クリニック、ホテル、専門企業のために、高速で美しいウェブサイトを制作する独立系ウェブスタジオです。",
   },
   nav: { work: "実績", services: "サービス", process: "プロセス", studio: "スタジオ", contact: "お問い合わせ", cta: "プロジェクトを始める", menu: "メニュー" },
@@ -546,7 +554,161 @@ const ja: Dictionary = {
   langNote: "言語",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, ar, zh, ja };
+const de: Dictionary = {
+  meta: {
+    title: "Webentwickler & Webdesign-Studio | 49 Digital",
+    description: "49 Digital ist ein unabhängiges Webstudio für schnelle, elegante Websites – für ambitionierte Schulen, Kliniken, Hotels und Dienstleister weltweit.",
+  },
+  nav: { work: "Arbeiten", services: "Leistungen", process: "Ablauf", studio: "Studio", contact: "Kontakt", cta: "Projekt starten", menu: "Menü" },
+  hero: {
+    availability: "Wir nehmen drei Projekte für das 1. Quartal 2027 an",
+    locale: "Unabhängiges Studio · Weltweit",
+    titleTop: "Wir gestalten digitale",
+    titleEm: "Erlebnisse,",
+    titleBottom: "die Unternehmen voranbringen.",
+    intro: "49 Digital ist ein unabhängiges Webstudio für ambitionierte Schulen, Kliniken, Hotels und Dienstleister. Wir verbinden klare Strategie, zurückhaltendes Design und sorgfältige Entwicklung.",
+    primary: "Projekt starten",
+    secondary: "Ausgewählte Arbeiten",
+    scroll: "Scrollen",
+  },
+  marquee: ["Strategie", "Design", "Entwicklung", "Betreuung", "Klarheit", "Handwerk"],
+  stats: [
+    { value: "100 %", label: "Zusammenarbeit remote" },
+    { value: "3–5", label: "Wochen bis zum Launch" },
+    { value: "1:1", label: "Direkt mit dem Designer" },
+  ],
+  work: {
+    eyebrow: "Ausgewählte Arbeiten",
+    title: "Arbeiten mit",
+    titleEm: "Absicht.",
+    note: "Eine kleine Auswahl an Konzeptprojekten, die zeigt, wie wir denken. Mit dem Wachstum des Studios ersetzen echte Kundenprojekte diese Beispiele.",
+    concept: "Konzept",
+    cta: "Haben Sie ein Projekt, das diese Sorgfalt verdient?",
+    ctaButton: "Sprechen wir",
+    projects: [
+      {
+        index: "01",
+        name: "Aurelia House",
+        type: "Boutique-Hotellerie",
+        year: "2026",
+        summary: "Eine zurückhaltende, bildstarke Website für ein Gästehaus mit zwölf Zimmern. Sie lässt ein kleines Haus unverkennbar durchdacht wirken.",
+        tags: ["Art Direction", "Webdesign", "Entwicklung"],
+      },
+      {
+        index: "02",
+        name: "Northbridge School",
+        type: "Private Bildung",
+        year: "2026",
+        summary: "Ein auf Anmeldungen ausgerichtetes Erlebnis, das Eltern in wenigen Minuten die Schule verstehen lässt und die Bewerbung ohne Hürden ermöglicht.",
+        tags: ["UX-Strategie", "Webdesign", "CMS"],
+      },
+      {
+        index: "03",
+        name: "Meridian Clinic",
+        type: "Private Gesundheitsversorgung",
+        year: "2026",
+        summary: "Ein ruhiger, barrierefreier digitaler Empfang für eine Klinik mit mehreren Standorten, mit klaren Leistungswegen und müheloser Terminanfrage.",
+        tags: ["Barrierefreiheit", "Webdesign", "Entwicklung"],
+      },
+    ],
+  },
+  services: {
+    eyebrow: "Was wir tun",
+    titleTop: "Vier Wege, wie wir Sie",
+    titleBottom: "voranbringen.",
+    lede: "Jede Zusammenarbeit ist direkt, fokussiert und auf Ihr Unternehmen zugeschnitten – keine Vorlage.",
+    items: [
+      {
+        number: "01",
+        title: "Unternehmenswebsites",
+        description: "Ein vollständiges digitales Zuhause für Ihr Unternehmen. Strategie, Textkonzept, Design und Entwicklung – gebaut, um Vertrauen zu schaffen und Besucher zu Anfragen zu machen.",
+        items: ["Bis zu 8 Seiten", "Individuelles Designsystem", "CMS-fähiger Aufbau", "SEO-Grundlagen"],
+      },
+      {
+        number: "02",
+        title: "Landingpages",
+        description: "Eine Seite, eine klare Handlung. Ideal für ein neues Angebot, eine Kampagne oder einen schärferen ersten Eindruck ohne kompletten Neubau.",
+        items: ["Konversionsorientierte Struktur", "Textberatung", "Schneller statischer Aufbau", "Analytics-Einrichtung"],
+      },
+      {
+        number: "03",
+        title: "Website-Relaunch",
+        description: "Behalten, was funktioniert, und neu bauen, was nicht. Wir verbessern Klarheit, Geschwindigkeit, mobile Nutzung und jeden Kontaktpunkt mit Ihren Kunden.",
+        items: ["Nutzungs-Audit", "Visueller Relaunch", "Performance-Optimierung", "Unterstützung beim Umzug"],
+      },
+      {
+        number: "04",
+        title: "Betreuung & Wachstum",
+        description: "Eine ruhige Partnerschaft nach dem Launch. Inhaltspflege, kleine Verbesserungen, Monitoring und ein monatlicher Blick darauf, was wirklich wirkt.",
+        items: ["Monatliche Updates", "Verfügbarkeits-Monitoring", "Performance-Checks", "Priorisierter Support"],
+      },
+    ],
+  },
+  process: {
+    eyebrow: "Der Ablauf",
+    titleTop: "Ruhig, klar und",
+    titleEm: "sorgfältig gemacht.",
+    lede: "Ein einfacher Vier-Schritte-Ablauf, der Sie informiert und eingebunden hält – ohne endlose Meetings.",
+    steps: [
+      { number: "01", title: "Entdecken", text: "Wir beginnen mit einem fokussierten Gespräch über Ihr Unternehmen, Ihre Kunden und das Ziel der Website. Keine Annahmen, kein Standard-Briefing." },
+      { number: "02", title: "Richtung", text: "Sie erhalten eine klare kreative Richtung: Seitenstruktur, visuelle Sprache und die Geschichte, die wir erzählen. Wir einigen uns, bevor eine Seite entsteht." },
+      { number: "03", title: "Design", text: "Jeder Screen ist auf Klarheit und Vertrauen gestaltet. Sie prüfen die Arbeit im Kontext, auf echten Geräten, mit Raum für durchdachte Änderungen." },
+      { number: "04", title: "Bauen & Launch", text: "Die Seite wird mit Blick auf Performance, Barrierefreiheit und Suchmaschinen entwickelt. Wir testen, verfeinern und übergeben ein System, das Sie wirklich nutzen können." },
+    ],
+    note: "Die meisten Projekte dauern drei bis fünf Wochen vom ersten Gespräch bis zum Launch. Sie wissen immer, was passiert, was als Nächstes kommt und was von Ihnen erwartet wird.",
+  },
+  about: {
+    eyebrow: "Das Studio",
+    titleTop: "Klein mit Absicht.",
+    titleEm: "Ernsthaft im Handwerk.",
+    body: [
+      "49 Digital ist ein unabhängiges Studio mit einer einfachen Überzeugung: Auch ein kleines Unternehmen verdient dieselbe Sorgfalt, Klarheit und Qualität wie ein zehnmal größeres.",
+      "Wir arbeiten remote mit Kunden auf der ganzen Welt und halten den Ablauf direkt. Keine Account-Manager, keine Übergaben, keine verwässerte Vision. Sie sprechen mit der Person, die Ihre Website gestaltet und baut.",
+      "Der Name 49 erinnert still daran, dass die einprägsamste Arbeit selten dem erwarteten Weg folgt. Er steht auch für die Zahl der Länder, die wir erreichen wollen – ein durchdachtes Projekt nach dem anderen.",
+    ],
+    role: "Gründer & Webdesigner",
+    portraitLabel: "Unabhängiges Webstudio",
+    location: "Remote-Studio · Äthiopien · Weltweit tätig",
+  },
+  contact: {
+    eyebrow: "Projekt starten",
+    titleTop: "Lassen Sie uns etwas schaffen,",
+    titleEm: "woran man sich erinnert.",
+    intro: "Erzählen Sie uns kurz von Ihrem Unternehmen und Ihrem Bedarf. Wir antworten auf jede ernsthafte Anfrage innerhalb eines Werktages.",
+    whatsapp: "Nachricht per WhatsApp",
+    telegram: "Nachricht per Telegram",
+    availability: "Wir nehmen drei Projekte für das 1. Quartal 2027 an",
+    name: "Ihr Name",
+    namePlaceholder: "Erika Mustermann",
+    email: "E-Mail-Adresse",
+    emailPlaceholder: "erika@firma.de",
+    company: "Name des Unternehmens",
+    companyPlaceholder: "Firma oder Schule",
+    budget: "Budgetrahmen",
+    budgetPlaceholder: "Rahmen wählen",
+    budgetOptions: ["Unter 250 $", "250 – 400 $", "400 – 700 $", "700 – 1.000 $", "1.000 – 1.500 $", "Über 1.500 $"],
+    project: "Was brauchen Sie?",
+    projectPlaceholder: "Leistung wählen",
+    projectOptions: ["Unternehmenswebsite", "Landingpage", "Website-Relaunch", "Betreuung & Wachstum", "Etwas anderes"],
+    message: "Kurz zum Projekt",
+    messagePlaceholder: "Was bauen Sie, und was soll die Website erreichen?",
+    submit: "Anfrage senden",
+    sending: "Wird gesendet ...",
+    smallPrint: "Mit dem Absenden stimmen Sie zu, dass wir Sie zu Ihrer Anfrage kontaktieren. Kein Newsletter, keine Weitergabe Ihrer Daten.",
+    error: "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.",
+    emailDirect: "Direkt per E-Mail schreiben",
+    success: "Vielen Dank. Ihre Nachricht ist angekommen – wir antworten innerhalb eines Werktages.",
+  },
+  footer: {
+    statement: "Schnelle, elegante Websites für Unternehmen, die nicht untergehen wollen.",
+    cta: "Projekt starten",
+    rights: "Alle Rechte vorbehalten.",
+    credit: "Mit Sorgfalt gestaltet und gebaut.",
+  },
+  langNote: "Sprache",
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, de, ar, zh, ja };
 
 export function getDictionary(locale: string): Dictionary {
   return dictionaries[(locales.includes(locale as Locale) ? locale : "en") as Locale];
