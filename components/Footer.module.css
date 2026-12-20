@@ -93,3 +93,15 @@
 
   .credit { width: 100%; }
 }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.78rem;
+  color: rgba(244, 244, 244, 0.7);
+}
+
+.links a:hover { color: var(--champagne-light); }

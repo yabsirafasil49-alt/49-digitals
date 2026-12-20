@@ -1,9 +1,10 @@
 import { site } from "@/lib/site";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { industries, industrySlugs } from "@/lib/industries";
 import { ArrowUpRight } from "./Icons";
 import styles from "./Footer.module.css";
 
-export default function Footer({ dict }: { dict: Dictionary }) {
+export default function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
@@ -17,6 +18,13 @@ export default function Footer({ dict }: { dict: Dictionary }) {
 
           <a href="#contact" className={styles.cta}>{dict.footer.cta} <ArrowUpRight size={16} /></a>
         </div>
+
+        <nav className={styles.links} aria-label="Industries">
+          {industrySlugs.map((slug) => (
+            <a key={slug} href={`/${locale}/services/${slug}`}>{industries[locale][slug].nav}</a>
+          ))}
+          {locale === "de" && site.address && <a href="/de/impressum">Impressum</a>}
+        </nav>
 
         <div className={styles.bottom}>
           <p>© {new Date().getFullYear()} 49 Digital. {dict.footer.rights}</p>
