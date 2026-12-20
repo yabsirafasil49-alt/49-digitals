@@ -79,7 +79,8 @@ export async function generateMetadata({
       description: t.meta.description,
       images: ["/opengraph-image"],
     },
-    robots: { index: true, follow: true },
+       robots: { index: true, follow: true },
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
     icons: { icon: "/favicon.svg" },
   };
 }
