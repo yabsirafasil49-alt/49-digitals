@@ -1,15 +1,21 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/lib/i18n";
+import { industrySlugs } from "@/lib/industries";
+import { languageAlternates } from "@/lib/seo";
+import { site, siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://49digital.studio";
-  return locales.map((locale) => ({
-    url: `${base}/${locale}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: locale === "en" ? 1 : 0.9,
-    alternates: {
-      languages: Object.fromEntries(locales.map((code) => [code === "zh" ? "zh-Hans" : code, `${base}/${code}`])),
-    },
-  }));
+  const pages = ["", ...industrySlugs.map((slug) => `/services/${slug}`)];
+  const lastModified = new Date();
+  const entries: MetadataRoute.Sitemap = pages.flatMap((path) =>
+    locales.map((locale) => ({
+      url: `${siteUrl}/${locale}${path}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: path === "" ? (locale === "en" ? 1 : 0.9) : 0.8,
+      alternates: { languages: languageAlternates(path) },
+    })),
+  );
+  if (site.address) entries.push({ url: `${siteUrl}/de/impressum`, lastModified, changeFrequency: "yearly", priority: 0.2 });
+  return entries;
 }
