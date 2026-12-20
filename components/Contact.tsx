@@ -18,7 +18,14 @@ export default function Contact({ dict }: Props) {
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    if (data.get("website")) return;
+    // Honeypot: browser autofill can fill this hidden field for real people, so
+    // show the normal success state rather than failing silently.
+    if (data.get("website")) {
+      setStatus("success");
+      setMessage(dict.contact.success);
+      form.reset();
+      return;
+    }
 
     setStatus("sending");
     setMessage("");
@@ -28,15 +35,54 @@ export default function Contact({ dict }: Props) {
         method: "POST",
         body: JSON.stringify(Object.fromEntries(data)),
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(30_000),
       });
 
-      const result = await response.json();
-      if (!response.ok || !result.ok) throw new Error("CONTACT_DELIVERY_FAILED");
+      // The body may be non-JSON (e.g. a platform 5xx page), so never assume it parses.
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!response.ok || !result?.ok) {
+        // Server has no mail provider configured: use the free Web3Forms fallback if a public key is set.
+        const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+        if (response.status === 503 && web3Key) {
+          const fallback = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: web3Key,
+              subject: `New 49 Digital enquiry — ${String(data.get("name") || "").slice(0, 120)}`,
+              from_name: "49 Digital Website",
+              name: data.get("name"),
+              email: data.get("email"),
+              replyto: data.get("email"),
+              business: data.get("company") || "Not provided",
+              project: data.get("project") || "Not specified",
+              budget: data.get("budget") || "Not specified",
+              message: data.get("message"),
+            }),
+            signal: AbortSignal.timeout(30_000),
+          });
+          const fallbackResult = (await fallback.json().catch(() => null)) as { success?: boolean } | null;
+          if (fallback.ok && fallbackResult?.success) {
+            setStatus("success");
+            setMessage(dict.contact.success);
+            form.reset();
+            return;
+          }
+          console.error("Web3Forms fallback failed:", fallback.status);
+        }
+        console.error("Contact form failed:", response.status, result?.error);
+        // Validation / size / rate-limit errors are actionable by the visitor, so show them.
+        const visitorFixable = [400, 413, 429].includes(response.status) && result?.error;
+        setStatus("error");
+        setMessage(visitorFixable ? (result?.error as string) : dict.contact.error);
+        return;
+      }
 
       setStatus("success");
       setMessage(dict.contact.success);
       form.reset();
-    } catch {
+    } catch (error) {
+      console.error("Contact form network error:", error);
       setStatus("error");
       setMessage(dict.contact.error);
     }
