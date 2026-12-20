@@ -136,7 +136,34 @@ export async function POST(request: Request) {
         <p style="font-size:11px;color:#777;padding:0 28px">Reply directly to this email to contact the enquirer.</p>
       </div>`;
 
-    // Prefer Gmail SMTP for direct delivery to the studio inbox. Resend is a supported alternative.
+    // 1. Prefer Resend (most reliable on Vercel serverless).
+    if (process.env.RESEND_API_KEY) {
+      const from = process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from,
+          to: [to],
+          reply_to: email,
+          subject: `New 49 Digital enquiry — ${safeName}`,
+          text,
+          html,
+        }),
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (!response.ok) {
+        const detail = await response.text();
+        console.error("Resend delivery failed:", response.status, detail.slice(0, 500));
+        return NextResponse.json({ error: "We could not deliver your enquiry right now. Please email us directly." }, { status: 502 });
+      }
+      return NextResponse.json({ ok: true, provider: "resend" });
+    }
+
+    // 2. Fallback to Gmail SMTP if Resend is not configured.
     if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
       const nodemailer = await import("nodemailer");
       const transporter = nodemailer.createTransport({
@@ -160,31 +187,6 @@ export async function POST(request: Request) {
         html,
       });
       return NextResponse.json({ ok: true, provider: "gmail" });
-    }
-
-    if (process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL) {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: process.env.CONTACT_FROM_EMAIL,
-          to: [to],
-          reply_to: email,
-          subject: `New 49 Digital enquiry — ${safeName}`,
-          text,
-          html,
-        }),
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (!response.ok) {
-        const detail = await response.text();
-        console.error("Resend delivery failed:", response.status, detail.slice(0, 500));
-        return NextResponse.json({ error: "We could not deliver your enquiry right now. Please email us directly." }, { status: 502 });
-      }
-      return NextResponse.json({ ok: true, provider: "resend" });
     }
 
     return NextResponse.json(
