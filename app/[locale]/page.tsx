@@ -22,7 +22,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const dict = getDictionary(locale);
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://49digital.studio";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://49-digitals.vercel.app";
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -33,13 +33,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     description: dict.meta.description,
     founder: { "@type": "Person", name: "Yeabsira Fasil" },
     areaServed: "Worldwide",
-    knowsLanguage: ["en", "ar", "zh", "ja"],
+    knowsLanguage: ["en", "de", "ar", "zh", "ja"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
       email: site.email,
       telephone: site.phone,
-      availableLanguage: ["English", "Arabic", "Chinese", "Japanese"],
+      availableLanguage: ["English", "German", "Arabic", "Chinese", "Japanese"],
       areaServed: "Worldwide",
     },
     sameAs: [site.telegram],
@@ -63,7 +63,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <About dict={dict} />
         <Contact dict={dict} />
       </main>
-      <Footer dict={dict} />
+      <Footer dict={dict} locale={locale} />
     </>
   );
 }
